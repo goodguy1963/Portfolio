@@ -851,3 +851,13 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
 .project-jump a:is(:hover,:focus-visible) { border-color:var(--cyan); }
 @media (max-width: 740px) { .project-jump { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width: 350px) { .project-jump a { padding-inline:7px; gap:6px; font-size:12px; } }
+
+/* Design iteration 05 */
+#work { padding-top: clamp(46px,6.2vw,98px); }
+#work .section-heading { margin-bottom: clamp(26px,4vw,48px); gap: 16px 38px; }
+.project,.project:nth-child(even) { min-height: 0; gap: clamp(25px,4.7vw,76px); padding: clamp(26px,4vw,56px) 0; }
+.project-kicker { font-size: 12px; }
+.project-copy > p:not(.project-kicker) { margin-block: 14px; color: #b6beb9; }
+.project .tag-list li { font-size: 11px; }
+@media (max-width: 860px) {.project,.project:nth-child(even) { gap: 18px; padding-block: 25px 32px; } }
+@media (max-width: 600px) { .project-copy h3 { font-size: clamp(30px,10.5vw,42px); } }
