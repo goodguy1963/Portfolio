@@ -12,7 +12,10 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
     });
   }, { rootMargin: "0px 0px -8%", threshold: 0.08 });
 
-  revealElements.forEach((element) => revealObserver.observe(element));
+  revealElements.forEach((element) => {
+    element.classList.add("reveal-pending");
+    revealObserver.observe(element);
+  });
 }
 
 const navToggle = document.querySelector(".nav-toggle");
