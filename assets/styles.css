@@ -877,3 +877,20 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
 .project-visual--interface:hover img { transform:scale(1.013); }
 .project-visual .visual-index { background:#091216; color:#d5f3fa; }
 .project-visual:active { border-color:var(--amber); }
+
+/* Design iteration 08 */
+.capability-instruction { margin: 0 0 15px; font-size: 12px; }
+#capabilities .section-heading { margin-bottom: clamp(18px,3vw,34px); }
+.capability-card { min-height: 0; }.capability-card:not([open]) summary { min-height: 192px; padding: clamp(16px,2.4vw,28px); }
+.capability-number { margin-bottom: 20px; }.capability-toggle { font-size: 11px; margin-top: 16px; }
+@media (max-width: 860px) {
+  .nav-toggle { width:auto; min-width:82px; height:44px; padding:0 10px; display:flex; justify-content:space-between; gap:9px; font-size:11px; }
+  .nav-toggle span { position:static; width:auto; height:auto; clip:auto; overflow:visible; }
+  .site-header:not(:has(.nav-ready)) .nav-toggle { display:none; }
+  .site-nav:not(.nav-ready) { position:static; grid-column:1/-1; display:flex; flex-direction:row; flex-wrap:wrap; padding:0; background:transparent; box-shadow:none; border:0; }
+  .site-nav:not(.nav-ready) a { padding:10px 6px; border:0; }
+}
+@media (max-width: 600px) {
+  .capability-card:not([open]) summary { min-height: 0; }.capability-summary > span { margin-top: 8px; }
+  .capability-card[open] .capability-summary strong { font-size: clamp(18px,5.4vw,26px); }
+}

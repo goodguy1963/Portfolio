@@ -21,6 +21,7 @@ if (reducedMotion.matches || !("IntersectionObserver" in window)) {
 const navToggle = document.querySelector(".nav-toggle");
 const primaryNav = document.querySelector(".site-nav");
 if (navToggle && primaryNav) {
+  primaryNav.classList.add("nav-ready");
   const closeNavigation = () => {
     navToggle.setAttribute("aria-expanded", "false");
     primaryNav.classList.remove("is-open");
@@ -35,7 +36,10 @@ if (navToggle && primaryNav) {
     if (event.target.closest("a")) closeNavigation();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeNavigation();
+    if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+      closeNavigation();
+      navToggle.focus();
+    }
   });
 }
 
