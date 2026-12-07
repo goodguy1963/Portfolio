@@ -966,3 +966,33 @@ body { font-size:17px; line-height:1.6; }
 .timeline a:hover,.portfolio-reference-links a:hover,#project-dad a:hover { color:var(--text); text-decoration-color:var(--cyan); }
 .project .case-actions > a:not([class]) { display:inline-flex; align-items:center; min-height:44px; color:#b6edff; font-size:14px; text-underline-offset:.2em; }
 #project-dad { scroll-margin-top:106px; }
+
+/* The 3DOfficeAT archive's portrait-format farewell film. */
+.farewell-film {
+  scroll-margin-top: 112px;
+  margin-bottom: clamp(32px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  align-items: center;
+  gap: clamp(26px, 6vw, 86px);
+  padding: clamp(22px, 5vw, 72px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 82% 50%, #162329, #0d1113 68%);
+}
+.farewell-film h2 { font-size: clamp(31px, 5vw, 64px); line-height: .98; margin: 20px 0; }
+.farewell-film__copy > p:last-child { max-width: 42ch; color: var(--muted); }
+.farewell-film__player {
+  display: block;
+  width: min(100%, 290px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  justify-self: center;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #07090a;
+}
+@media (max-width: 650px) {
+  .farewell-film { grid-template-columns: minmax(0, 1fr); gap: 20px; scroll-margin-top: 80px; }
+  .farewell-film h2 { margin: 12px 0; }
+}
