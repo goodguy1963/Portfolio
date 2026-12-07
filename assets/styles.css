@@ -809,3 +809,9 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
   [data-reveal] { opacity: 1; transform: none; }
   .hero-showcase-label { opacity: 1; }
 }
+
+/* Design iteration 01 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-showcase video { visibility: hidden; }
+  .hero-showcase .hero-hold-frame { opacity: 1; }
+}

@@ -63,40 +63,8 @@ const heroVideo = document.querySelector("[data-hero-video]");
 const heroVideoLink = document.querySelector("[data-hero-video-link]");
 if (heroVideo && heroVideoLink) {
   const markHeroReady = () => heroVideoLink.classList.add("is-ended");
-  const work = document.querySelector("#work");
-  const scrollToWork = () => {
-    if (!work) return;
-    history.pushState(null, "", "#work");
-    work.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
-  };
-
   heroVideo.addEventListener("ended", markHeroReady);
-  heroVideoLink.addEventListener("click", (event) => {
-    event.preventDefault();
-    if (event.detail === 0 && heroVideoLink.classList.contains("is-ended")) scrollToWork();
-  });
-  heroVideoLink.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0 || !heroVideoLink.classList.contains("is-ended")) return;
-    event.preventDefault();
-    heroVideoLink.setPointerCapture(event.pointerId);
-    heroVideoLink.classList.add("is-holding");
-  });
-  heroVideoLink.addEventListener("pointerup", (event) => {
-    if (!heroVideoLink.classList.contains("is-holding")) return;
-    heroVideoLink.classList.remove("is-holding");
-    if (heroVideoLink.hasPointerCapture(event.pointerId)) heroVideoLink.releasePointerCapture(event.pointerId);
-    scrollToWork();
-  });
-  heroVideoLink.addEventListener("pointercancel", () => heroVideoLink.classList.remove("is-holding"));
-
-  if (reducedMotion.matches) {
-    const freezeAtEnd = () => {
-      heroVideo.currentTime = Math.max(0, heroVideo.duration - 0.08);
-    };
-    heroVideo.addEventListener("seeked", markHeroReady, { once: true });
-    if (heroVideo.readyState >= 1) freezeAtEnd();
-    else heroVideo.addEventListener("loadedmetadata", freezeAtEnd, { once: true });
-  }
+  if (reducedMotion.matches) markHeroReady();
 }
 
 const videos = document.querySelectorAll("video[data-autoplay]");
