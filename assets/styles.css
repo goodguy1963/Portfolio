@@ -870,3 +870,10 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
 .project .case-actions { gap: 8px 18px; }
 .project-visual:is(:hover,:focus-visible), .project:focus-within .project-visual { border-color:var(--cyan); }
 :where(a,button,summary):focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+
+/* Design iteration 07 */
+.project-visual--interface { display:grid; background: #111719; }
+.project-visual--interface img { object-fit:contain; object-position:center; padding:clamp(7px,1.4vw,19px); filter:saturate(.93) contrast(1.02); }
+.project-visual--interface:hover img { transform:scale(1.013); }
+.project-visual .visual-index { background:#091216; color:#d5f3fa; }
+.project-visual:active { border-color:var(--amber); }
