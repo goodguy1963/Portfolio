@@ -946,13 +946,7 @@ body { font-size:17px; line-height:1.6; }
 .case-breadcrumb a { color:#b9c9cc; }
 .story-nav a { font-size:13px; line-height:1.35; color:#c6d1d0; min-height:44px; gap:8px; }
 .capability-summary > span,.timeline p,.decision-list li,.reference-copy p { font-size:16px; }
-.project-search { margin: 0 0 14px; }
-.project-search label { display:block; font-size:15px; color:var(--text); margin-bottom:5px; }
-.project-search input { font:inherit; min-height:44px; width:min(100%,520px); padding:8px 12px; background:#11181c; border:1px solid #536167; border-radius:6px; color:var(--text); }
-.project-search input::placeholder { color:#aab8bf; }
-#project-search-status { margin:4px 0 0; color:#b2c0c3; font-size:14px; }
 .project-jump a { font-size:14px; }
-.project-jump a[hidden] { display:none!important; }
 @media (min-width:861px) and (max-width:1120px) { .site-header { grid-template-columns:auto minmax(0,1fr); }.site-header .system-state { display:none; } .site-nav { justify-content:flex-end; } }
 @media (max-width:1320px) { .section-rail a[aria-current="location"]:not(:hover):not(:focus-visible) span { opacity:0; } }
 @media (max-width:860px) {
