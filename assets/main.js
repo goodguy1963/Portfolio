@@ -54,10 +54,15 @@ if (siteHeader && main && "IntersectionObserver" in window) {
 
 const sectionRailLinks = document.querySelectorAll(".section-rail a");
 if (sectionRailLinks.length && "IntersectionObserver" in window) {
-  const setActiveSection = (id) => sectionRailLinks.forEach((link) => {
-    if (link.hash === `#${id}`) link.setAttribute("aria-current", "location");
+  const highlightedLinks = [
+    ...sectionRailLinks,
+    ...document.querySelectorAll('.site-nav a[href^="#"]'),
+  ];
+  const setActiveSection = (id) => highlightedLinks.forEach((link) => {
+    if (link.hash === '#' + id) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
+  setActiveSection(location.hash.slice(1) || 'home');
   const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) setActiveSection(entry.target.id);
@@ -184,3 +189,23 @@ if (capabilityCards.length) {
 document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
+
+const projectSearch = document.querySelector(".project-search");
+const projectSearchInput = document.querySelector("#project-search");
+const projectSearchStatus = document.querySelector("#project-search-status");
+const searchableProjectLinks = [...document.querySelectorAll("#project-jump [data-project-search]")];
+if (projectSearch && projectSearchInput && projectSearchStatus && searchableProjectLinks.length) {
+  const updateProjectMatches = () => {
+    const terms = projectSearchInput.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let matches = 0;
+    for (const link of searchableProjectLinks) {
+      const entry = (link.textContent + ' ' + link.dataset.projectSearch).toLowerCase();
+      link.hidden = !terms.every((term) => entry.includes(term));
+      if (!link.hidden) matches++;
+    }
+    projectSearchStatus.textContent = matches ? matches + (matches === 1 ? ' project' : ' projects') : "No matches. The full project list is still below.";
+  };
+  projectSearchInput.addEventListener("input", updateProjectMatches);
+  projectSearch.hidden = false;
+  updateProjectMatches();
+}

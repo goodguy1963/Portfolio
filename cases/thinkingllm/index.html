@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0c">
-  <meta name="description" content="ThinkingLLM case study — local multimodal ComfyUI nodes with image and text decision routing across named workflow branches.">
+  <meta name="description" content="ThinkingLLM is an open-source ComfyUI node pack for local multimodal LLMs, with image and text routing, Whisper transcription, and raw generation traces.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ThinkingLLM — Marcel Hofer">
-  <meta property="og:description" content="Local multimodal ComfyUI nodes with image and text decision routing across named workflow branches.">
+  <meta property="og:title" content="ThinkingLLM · Local LLM Nodes for ComfyUI">
+  <meta property="og:description" content="Route images and text to named branches, work with local models, and inspect raw output inside ComfyUI.">
   <meta property="og:image" content="https://goodguy1963.github.io/Portfolio/assets/images/thinkingllm-ui.png">
   <meta property="og:url" content="https://goodguy1963.github.io/Portfolio/cases/thinkingllm/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://goodguy1963.github.io/Portfolio/cases/thinkingllm/">
   <link rel="icon" type="image/png" href="../../assets/images/3doffice-mark-v2.png">
-  <link rel="stylesheet" href="../../assets/styles.css?v=28">
-  <script src="../../assets/main.js?v=6" defer></script>
-  <title>ThinkingLLM — Marcel Hofer</title>
+  <link rel="stylesheet" href="../../assets/styles.css?v=44">
+  <script src="../../assets/main.js?v=9" defer></script>
+  <title>ThinkingLLM: Local LLM Nodes for ComfyUI | Marcel Hofer</title>
 </head>
 <body data-page="case-thinkingllm">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,8 +32,8 @@
         <p class="case-breadcrumb"><a href="../../#work">Selected work</a> / Case 03</p>
         <h1>ThinkingLLM</h1>
         <p class="case-subtitle">Local multimodal LLM nodes for ComfyUI</p>
-        <p class="case-summary">An open-source node pack that makes local language-model behavior more controllable and observable inside visual AI workflows.</p>
-        <div class="case-actions"><a class="button button-primary" href="https://github.com/goodguy1963/ComfyUI-ThinkingLLM">View on GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://youtu.be/K1JsvnzujOw">Watch demo <span aria-hidden="true">↗</span></a></div>
+        <p class="case-summary">Connect local language models to ComfyUI. Route an image or text input to a named branch, inspect the raw generation separately from the cleaned answer, or transcribe audio with Whisper.</p>
+        <div class="case-actions"><a class="button button-primary" href="https://github.com/goodguy1963/ComfyUI-ThinkingLLM#quick-install">Installation on GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://youtu.be/K1JsvnzujOw">Watch the ThinkingLLM demo <span aria-hidden="true">↗</span></a><a class="text-link" href="#router">See the Decision Router <span aria-hidden="true">↓</span></a></div>
       </div>
       <figure class="case-media" data-reveal><video data-autoplay muted loop playsinline preload="metadata" poster="../../assets/images/thinkingllm-poster.webp"><source src="../../assets/media/thinkingllm-demo.webm" type="video/webm"></video></figure>
     </section>
@@ -47,23 +47,23 @@
 
     <section id="story" class="case-story section shell">
       <div class="story-grid">
-        <nav class="story-nav" aria-label="Case study sections"><a href="#problem">Problem <span>01</span></a><a href="#system">System <span>02</span></a><a href="#role">Role <span>03</span></a><a href="#router">Decision Router <span>04</span></a><a href="#evidence">Evidence <span>05</span></a></nav>
+        <nav class="story-nav" aria-label="Case study sections"><a href="#problem">Debugging local models <span>01</span></a><a href="#system">Node features <span>02</span></a><a href="#role">Maintainer role <span>03</span></a><a href="#router">Image &amp; text routing <span>04</span></a><a href="#evidence">Example workflow <span>05</span></a></nav>
         <div class="story-content">
           <section id="problem" data-reveal>
             <p class="eyebrow"><span>01</span> Problem</p>
-            <h2>Local models are powerful, but their behavior can be difficult to see.</h2>
+            <h2>Why local model workflows are hard to debug</h2>
             <p>Inside a long visual workflow, a language model can appear frozen, expose reasoning where it should not, lose the raw generation trace, or imply support for inputs its selected model cannot actually handle. Debugging becomes guesswork when the interface hides those distinctions.</p>
           </section>
 
           <section id="system" data-reveal>
             <p class="eyebrow"><span>02</span> System</p>
-            <h2>Model guidance and runtime visibility built into the nodes.</h2>
+            <h2>ComfyUI nodes for model control, streaming, and raw output</h2>
             <p>ThinkingLLM wraps Qwen, Gemma, and Whisper workflows behind a cleaner family of ComfyUI nodes. The interface separates normal and advanced use, provides curated model guidance, and preserves both a cleaned response and the raw generation stream.</p>
             <div class="architecture" aria-label="ThinkingLLM architecture">
               <div><span>01</span><strong>ComfyUI node interface</strong></div><div><span>02</span><strong>Transformers / HF</strong></div><div><span>03</span><strong>GGUF / llama.cpp</strong></div><div><span>04</span><strong>Vision + audio inputs</strong></div><div><span>05</span><strong>Streaming + raw trace</strong></div>
             </div>
             <ul class="decision-list">
-              <li><span>01</span><div><strong>Thinking is an explicit control</strong>Every language-model node exposes an enable/disable choice instead of making reasoning behavior an undocumented side effect.</div></li>
+              <li><span>01</span><div><strong>Thinking is an explicit control</strong>Supported model nodes expose a thinking-mode switch so you can choose how the model responds.</div></li>
               <li><span>02</span><div><strong>Clean output and raw trace stay separate</strong>Downstream nodes receive the useful answer while developers can still inspect the original stream for debugging.</div></li>
               <li><span>03</span><div><strong>Capability labels stay honest</strong>Dedicated audio nodes and model guidance warn when a selected model is not known to support the connected input.</div></li>
               <li><span>04</span><div><strong>Decision routing stays configurable</strong>Name each route and describe what belongs in it; image and text inputs can then select a workflow branch without a stack of conditional nodes.</div></li>
@@ -72,7 +72,7 @@
 
           <section id="role" data-reveal>
             <p class="eyebrow"><span>03</span> Role</p>
-            <h2>Turning an inherited tool into a more usable maintained product.</h2>
+            <h2>Maintaining and extending an open-source node pack</h2>
             <p>I developed the control and guidance layer, expanded model coverage, added streaming and trace behavior, improved platform setup, and documented practical workflows. The repository preserves and names its GPL-3.0 fork lineage from Deaquay, huchukato, and 1038lab rather than presenting inherited work as original.</p>
           </section>
 
@@ -80,10 +80,11 @@
             <p class="eyebrow"><span>04</span> Decision Router</p>
             <div class="decision-router-layout">
               <div class="decision-router-copy">
-                <h2>Let a local model route the workflow.</h2>
-                <p>Give the router an image or text input, name each route, and describe what belongs there. A local decision model chooses the matching ComfyUI branch, so only the selected route continues through the workflow.</p>
-                <p>Supports Clef-Flash 9B, Clef 27B, and OpenJev 27B, with typed Boolean and Integer outputs for downstream logic.</p>
-                <a class="text-link" href="https://www.reddit.com/r/comfyui/comments/1xi2144/comment/19rsweohphutc/" target="_blank" rel="noreferrer">Read the release discussion ↗</a>
+                <h2>Route images or text to named ComfyUI branches</h2>
+                <p>Give the router an image or text input, name each route, and describe what belongs there. The Decision Router sends each item to one configured branch. For example, an image can go to fox, dog, cat, or none; unselected routes stay empty and do not trigger their downstream branches.</p>
+                <p>Local routing requires a compatible llama.cpp backend; check the runtime guide before choosing a model. Separate Decision Fields nodes expose Boolean answers and bounded Integer values for downstream logic.</p>
+                <p><a class="text-link" href="https://github.com/goodguy1963/ComfyUI-ThinkingLLM/blob/main/docs/LLAMA_CPP_SYSTEMONE_INSTALL.md">Check the Decision Router runtime requirements <span aria-hidden="true">↗</span></a></p>
+                <a class="text-link" href="https://www.reddit.com/r/comfyui/comments/1xi2144/comment/19rsweohphutc/" target="_blank" rel="noreferrer">Read the Decision Router release discussion <span aria-hidden="true">↗</span></a>
               </div>
               <figure class="decision-router-media"><video controls muted playsinline preload="none" poster="../../assets/images/thinkingllm-decision-router-poster.webp" aria-label="ThinkingLLM Decision Router matching an image to a named route"><source src="../../assets/media/thinkingllm-decision-router-demo.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>ComfyUI capture · Image input → named route</figcaption></figure>
             </div>
@@ -91,15 +92,15 @@
 
           <section id="evidence" data-reveal>
             <p class="eyebrow"><span>05</span> Evidence</p>
-            <h2>Real nodes used inside real multimodal workflows.</h2>
+            <h2>Example: ThinkingLLM nodes in a ComfyUI workflow</h2>
             <p>The public package supports Transformers and GGUF paths, Qwen and Gemma model families, vision inputs, dedicated Gemma audio handling, Whisper transcription, prompt enhancement, live terminal streaming, and raw trace outputs.</p>
-            <figure class="evidence-media"><img src="../../assets/images/thinkingllm-ui.png" width="2542" height="1532" alt="ThinkingLLM nodes showing model controls, streaming, and raw trace outputs" loading="lazy"><figcaption>Actual ComfyUI workflow with ThinkingLLM standard, advanced, and prompt-enhancer nodes.</figcaption></figure>
+            <figure class="evidence-media"><img src="../../assets/images/thinkingllm-ui.png" width="2542" height="1532" alt="ThinkingLLM nodes showing model controls, streaming, and raw trace outputs" loading="lazy"><figcaption>ThinkingLLM in ComfyUI: standard and advanced model nodes sit alongside the prompt enhancer. The advanced node keeps its raw generation trace separate from the cleaned response.</figcaption></figure>
           </section>
         </div>
       </div>
     </section>
 
-    <a class="next-case shell" href="../comfy-rail/"><span><small>Next case study</small><strong>Comfy Rail</strong></span><b aria-hidden="true">→</b></a>
+    <a class="next-case shell" href="../comfy-rail/"><span><small>Next case study</small><strong>Comfy Rail · Production ComfyUI runtime</strong></span><b aria-hidden="true">→</b></a>
   </main>
   <footer class="site-footer shell"><p>© <span data-year>2026</span> Marcel Hofer</p><p class="footer-status"><span class="status-light"></span>Case file 03</p><a href="../../#work">All work ↑</a></footer>
 </body>

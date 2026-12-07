@@ -4,18 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0c">
-  <meta name="description" content="ProductBackground case study — a solo-built AI product-imaging platform with Auto Studio, manual composition, enhancement, and Shopify, REST API, and MCP integrations.">
+  <meta name="description" content="How Marcel Hofer built ProductBackground, an AI product photography workflow for scene planning, product placement, image enhancement, and Shopify.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ProductBackground — Marcel Hofer">
-  <meta property="og:description" content="From a product reference to a directed scene: automatic planning, manual composition, enhancement, and integrations sharing one durable generation workflow.">
+  <meta property="og:title" content="ProductBackground: AI Product Photography Case Study">
+  <meta property="og:description" content="How ProductBackground turns a reference photo into a lifestyle product image, with guided and manual studio workflows.">
   <meta property="og:image" content="https://goodguy1963.github.io/Portfolio/assets/images/productbackground-home-2026-10.webp">
+  <meta property="og:image:alt" content="ProductBackground interface with a generated cat-food campaign image in a hall with lions">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="810">
   <meta property="og:url" content="https://goodguy1963.github.io/Portfolio/cases/productbackground/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ProductBackground: AI Product Photography Case Study">
+  <meta name="twitter:description" content="A product-image workflow for creating backgrounds, placing product references, and reviewing the result.">
+  <meta name="twitter:image" content="https://goodguy1963.github.io/Portfolio/assets/images/productbackground-home-2026-10.webp">
+  <meta name="twitter:image:alt" content="ProductBackground interface with a generated cat-food campaign image in a hall with lions">
   <link rel="canonical" href="https://goodguy1963.github.io/Portfolio/cases/productbackground/">
   <link rel="icon" type="image/png" href="../../assets/images/3doffice-mark-v2.png">
-  <link rel="stylesheet" href="../../assets/styles.css?v=25">
-  <script src="../../assets/main.js?v=6" defer></script>
-  <title>ProductBackground — Marcel Hofer</title>
+  <link rel="stylesheet" href="../../assets/styles.css?v=44">
+  <script src="../../assets/main.js?v=9" defer></script>
+  <title>ProductBackground: AI Product Photography Case Study</title>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Portfolio","item":"https://goodguy1963.github.io/Portfolio/"},{"@type":"ListItem","position":2,"name":"ProductBackground","item":"https://goodguy1963.github.io/Portfolio/cases/productbackground/"}]}
+  </script>
 </head>
 <body data-page="case-productbackground">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,13 +39,13 @@
   <main id="main" class="case-main">
     <section class="case-hero shell">
       <div class="case-hero-copy" data-reveal>
-        <p class="case-breadcrumb"><a href="../../#work">Selected work</a> / Case 01</p>
+        <p class="case-breadcrumb"><a href="../../">Portfolio</a> / <span aria-current="page">ProductBackground</span></p>
         <h1>Product&shy;Background</h1>
-        <p class="case-subtitle">AI product photography &amp; automation</p>
-        <p class="case-summary">Turn a product reference into a directed scene. Auto Studio connects planning, background generation, and product placement; manual Product Studio lets you direct each step. Enhance, review, and export, with Shopify, REST API, and MCP adapters built around the same generation system.</p>
-        <div class="case-actions"><a class="button button-primary" href="https://productbackground.com/create?studio=automatic&amp;tab=product">Explore Auto Studio <span aria-hidden="true">↗</span></a><a class="text-link" href="#story">Read the case <span aria-hidden="true">↓</span></a></div>
+        <p class="case-subtitle">AI product photography for ecommerce</p>
+        <p class="case-summary">ProductBackground turns a product reference photo into a lifestyle product image. Use Auto Studio for a guided workflow or Product Studio to direct the scene yourself. Review the composition before enhancing or exporting it.</p>
+        <div class="case-actions"><a class="button button-primary" href="https://productbackground.com/create?studio=automatic&amp;tab=product">Open ProductBackground Auto Studio <span aria-hidden="true">↗</span></a><a class="text-link" href="#story">Read this case study <span aria-hidden="true">↓</span></a></div>
       </div>
-      <figure class="case-media" data-reveal><img src="../../assets/images/productbackground-home-2026-10.webp" width="1440" height="810" alt="Current ProductBackground homepage with a cat-food product in a lion hall and an Auto Studio creation entry point"></figure>
+      <figure class="case-media" data-reveal><img src="../../assets/images/productbackground-home-2026-10.webp" width="1440" height="810" fetchpriority="high" decoding="async" alt="ProductBackground Auto Studio entry beside a generated cat-food image in a hall with lions"></figure>
     </section>
 
     <dl class="case-facts shell" data-reveal>
@@ -47,66 +57,53 @@
 
     <section id="story" class="case-story section shell">
       <div class="story-grid">
-        <nav class="story-nav" aria-label="Case study sections"><a href="#prework">Prework <span>01</span></a><a href="#problem">Problem <span>02</span></a><a href="#system">Auto Studio &amp; system <span>03</span></a><a href="#product-studio">Manual studio &amp; Enhance <span>04</span></a><a href="#integrations">Integrations <span>05</span></a><a href="#role">Role <span>06</span></a><a href="#evidence">Evidence <span>07</span></a></nav>
+        <nav class="story-nav" aria-label="Case study sections"><a href="#problem">Product workflow <span>01</span></a><a href="#system">Auto Studio <span>02</span></a><a href="#product-studio">Product Studio <span>03</span></a><a href="#integrations">Shopify &amp; APIs <span>04</span></a><a href="#evidence">Image examples <span>05</span></a><a href="#role">My role <span>06</span></a><a href="#prework">Early model APIs <span>07</span></a></nav>
         <div class="story-content">
-          <section id="prework" data-reveal>
-            <p class="eyebrow"><span>01</span> Prework</p>
-            <h2>Public model APIs came before the product.</h2>
-            <p>Before building ProductBackground, I published and iterated on image-generation, image-to-image, enhancement, and upscaling models through Replicate. That work made model packaging, input and output contracts, runtime constraints, and remote inference tangible&mdash;and became technical prework for the more controlled end-to-end product.</p>
-            <p><a class="text-link" href="https://replicate.com/goodguy1963" target="_blank" rel="noreferrer">Explore my public Replicate models <span aria-hidden="true">&#8599;</span></a></p>
-          </section>
-
           <section id="problem" data-reveal>
-            <p class="eyebrow"><span>02</span> Problem</p>
-            <h2>From background generator to product-imaging workflow.</h2>
+            <p class="eyebrow"><span>01</span> Product workflow</p>
+            <h2>From AI backgrounds to a product photography workflow</h2>
             <p>The original product generated empty lifestyle backplates for later compositing. The current workflow also starts from a product reference: Auto Studio plans a suitable environment, generates the background, and places the product. Users can still build or select a scene first when they want direct control over the composition.</p>
             <p>The common task is to connect product identity, scene direction, and delivery format. Planning and composition remain separate stages inside the system, while the interface offers either an automatic sequence or a manual path. The final image still needs review against the supplied product.</p>
           </section>
 
           <section id="system" data-reveal>
-            <p class="eyebrow"><span>03</span> System</p>
-            <h2>A product reference becomes a directed scene.</h2>
-            <p>Auto Studio combines product analysis, scene planning, RunPod background generation, and placement through the configured OpenAI or Google Gemini image provider. Users choose a neutral, creative, or specific direction and a square, landscape, or portrait format. Creative category presets cover beauty, fashion, food, tech, and home; scenes can use a display surface or natural ground.</p>
+            <p class="eyebrow"><span>02</span> Auto Studio</p>
+            <h2>Auto Studio: from reference photo to lifestyle image</h2>
+            <p>Auto Studio analyses the reference photo, plans a scene, generates the background on RunPod, and places the product using the configured OpenAI or Google Gemini image provider. You can choose a neutral, creative or specific direction and a square, landscape or portrait format. Presets cover beauty, fashion, food, tech and home.</p>
             <p>A paid written scene plan can be reviewed and reused for generation with matching inputs, without paying for planning twice. It is a proposal, not a preview image. Direct generation remains available for users ready to create the composition.</p>
             <div class="architecture" aria-label="ProductBackground architecture">
               <div><span>01</span><strong>Next.js + TypeScript</strong></div><div><span>02</span><strong>PostgreSQL + Prisma</strong></div><div><span>03</span><strong>RunPod + ComfyUI</strong></div><div><span>04</span><strong>OpenAI / Gemini</strong></div><div><span>05</span><strong>Supabase + Stripe</strong></div>
             </div>
             <ul class="decision-list">
               <li><span>01</span><div><strong>One durable generation pipeline</strong>Web, API, MCP, and Shopify requests reuse the application's queue, generation services, usage accounting, and storage.</div></li>
-              <li><span>02</span><div><strong>Costs and capability before submission</strong>Configured MP quotes and source-specific enhancement options make the next operation reviewable before a paid request.</div></li>
+              <li><span>02</span><div><strong>Costs and capability before submission</strong>Before submitting a paid request, users can review the price in MP, the app’s usage credits, and the operations available for that image.</div></li>
               <li><span>03</span><div><strong>Private assets, reviewed results</strong>Owned references and outputs use private Supabase storage and authenticated delivery. Users inspect product fidelity before enhancement or export.</div></li>
             </ul>
           </section>
 
           <section id="product-studio" data-reveal>
-            <p class="eyebrow"><span>04</span> Manual studio &amp; Enhance</p>
-            <h2>Direct the individual steps when the brief needs it.</h2>
+            <p class="eyebrow"><span>03</span> Manual studio &amp; Enhance</p>
+            <h2>Product Studio: manual backgrounds and product compositing</h2>
             <p>Create a standalone background, then place the product in manual Product Studio with one required reference and an optional second view of the same product. Phone capture, real-world dimensions, and placement notes guide scale, perspective, lighting, contact shadows, and reflections. Composition uses the configured OpenAI or Google Gemini provider.</p>
             <p>Enhance works on completed library images, including multiple selections, with horizontal or vertical outpainting and supported upscale paths. Creative drafts add campaign concepts, editable copy, and text-overlay images. Available operations depend on the source and configuration; review labels, logos, geometry, colours, and invented details before delivery.</p>
             <div class="comparison-grid" aria-label="Space scene before and after product placement">
-              <figure><img src="../../assets/images/productbackground-discover-space-backplate.webp" width="1024" height="1024" alt="Empty reflective metal table in a spacecraft cabin with two astronauts and Earth beyond the window" loading="lazy" decoding="async"><figcaption>01 / Generated backplate — spacecraft &amp; metal surface</figcaption></figure>
-              <figure><img src="../../assets/images/productbackground-discover-space-cola.webp" width="1024" height="1024" alt="Frostvale Cola bottle placed on the reflective table in the spacecraft scene" loading="lazy" decoding="async"><figcaption>02 / Product placed — scale, lighting &amp; reflection</figcaption></figure>
+              <figure><img src="../../assets/images/productbackground-discover-space-backplate.webp" width="1024" height="1024" alt="Empty reflective metal table in a spacecraft cabin with two astronauts and Earth beyond the window" loading="lazy" decoding="async"><figcaption>01 / Before placement: generated spacecraft background</figcaption></figure>
+              <figure><img src="../../assets/images/productbackground-discover-space-cola.webp" width="1024" height="1024" alt="Frostvale Cola bottle placed on the reflective table in the spacecraft scene" loading="lazy" decoding="async"><figcaption>02 / After placement: scale, lighting and reflection</figcaption></figure>
             </div>
             <p><a class="text-link" href="https://productbackground.com/create?studio=manual&amp;tab=product">Open manual Product Studio <span aria-hidden="true">&#8599;</span></a> · <a class="text-link" href="https://productbackground.com/create?tab=enhance">Explore Enhance <span aria-hidden="true">&#8599;</span></a></p>
           </section>
 
           <section id="integrations" data-reveal>
-            <p class="eyebrow"><span>05</span> Integrations</p>
-            <h2>The same product engine, beyond the web interface.</h2>
+            <p class="eyebrow"><span>04</span> Integrations</p>
+            <h2>Shopify, REST API and MCP integrations</h2>
             <p>I built REST API access, an OAuth-linked MCP integration, and an embedded Shopify Catalog Studio around the existing generation services. Shopify adds catalog references, multi-product orders, cost review, result comparison, and explicitly approved exports. API and agent workflows can request scene plans and product jobs through the same durable queue.</p>
-            <p>Optional Google Drive and Dropbox connections supply assets; Canva handoff and PNG/ZIP export carry results into further editing. These adapters are implemented in the application, with availability controlled by rollout gates, account access, and provider configuration.</p>
-          </section>
-
-          <section id="role" data-reveal>
-            <p class="eyebrow"><span>06</span> Role</p>
-            <h2>End-to-end ownership across product, interface, code, and AI workflows.</h2>
-            <p>I shaped the product logic, designed the studio interfaces, built the full-stack application and ComfyUI pipelines, and connected image providers, private storage, compute, billing, and external adapters. The work now spans creative direction and the operational details of a service: durable jobs, reusable paid plans, usage settlement, and delivery across several entry points.</p>
+            <p>Google Drive and Dropbox connections can supply assets. Canva handoff and PNG or ZIP export support further editing. Access to these features depends on the account, rollout and provider configuration.</p>
           </section>
 
           <section id="evidence" data-reveal>
-            <p class="eyebrow"><span>07</span> Evidence</p>
-            <h2>Empty scene. Placed product. Wider composition.</h2>
-            <p>These published examples show the stages behind the workflow: an empty scene, a referenced product placed into it, and an expanded delivery format. Discover adds original proportions, resolution and workflow tags, a hero-image filter, and reusable prompts where published.</p>
+            <p class="eyebrow"><span>05</span> Image examples</p>
+            <h2>AI product photography examples: placement and outpainting</h2>
+            <p>These generated examples show three stages: building an empty scene, placing a product from a reference, and extending the image for a wider layout. Discover shows the original proportions, resolution and workflow labels, with reusable prompts where published.</p>
             <p>A stone foreground in a hall of lions, the placed cat-food composition, and its wider outpaint illustrate placement and enhancement. The square and landscape versions are shown in their original proportions.</p>
             <div class="comparison-grid" aria-label="Lion hall backplate and product placement from Discover">
               <figure><img src="../../assets/images/productbackground-discover-lions-backplate.webp" width="1024" height="1024" alt="Empty dark stone slab in an ornate hall with lions surrounding a woman" loading="lazy" decoding="async"><figcaption>01 / Backplate — stone surface &amp; lion hall</figcaption></figure>
@@ -118,7 +115,20 @@
               <figure><img src="../../assets/images/productbackground-discover-red-rum.webp" width="1024" height="1024" alt="Velmore rum bottle on a dark wooden block against a red editorial scene" loading="lazy" decoding="async"><figcaption>Editorial scene / rum on dark wood</figcaption></figure>
             </div>
             <p>The <a href="https://productbackground.com/hero-image-factor">Hero Image Factor guide</a> adds seven manual review checks: focus, fit, integrity, space, contrast, responsiveness, and speed. It connects image creation with the practical demands of a website hero or campaign layout.</p>
-            <p><a class="text-link" href="https://productbackground.com/discover">Explore Discover <span aria-hidden="true">&#8599;</span></a> · Live site and application source reviewed October 1, 2026.</p>
+            <p><a class="text-link" href="https://productbackground.com/discover">See more product photography examples <span aria-hidden="true">&#8599;</span></a> · Feature snapshot: <time datetime="2026-10-01">October 1, 2026</time>.</p>
+          </section>
+
+          <section id="role" data-reveal>
+            <p class="eyebrow"><span>06</span> Role</p>
+            <h2>My role: product design, engineering and AI workflows</h2>
+            <p>I shaped the product logic, designed the studio interfaces, built the full-stack application and ComfyUI pipelines, and connected image providers, private storage, compute, billing, and external adapters. The work now spans creative direction and the operational details of a service: durable jobs, reusable paid plans, usage settlement, and delivery across several entry points.</p>
+          </section>
+
+          <section id="prework" data-reveal>
+            <p class="eyebrow"><span>07</span> Prework</p>
+            <h2>Early work: public image models on Replicate</h2>
+            <p>Before building ProductBackground, I published and iterated on image-generation, image-to-image, enhancement, and upscaling models through Replicate. That work made model packaging, input and output contracts, runtime constraints, and remote inference tangible&mdash;and became technical prework for the more controlled end-to-end product.</p>
+            <p><a class="text-link" href="https://replicate.com/goodguy1963" target="_blank" rel="noreferrer">Explore my public Replicate models <span aria-hidden="true">&#8599;</span></a></p>
           </section>
         </div>
       </div>

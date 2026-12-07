@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0c">
-  <meta name="description" content="Copilot Cockpit case study — a structured orchestration layer for GitHub Copilot, tasks, jobs, research, and human approval inside VS Code.">
+  <meta name="description" content="Copilot Cockpit is a VS Code extension for planning and approving GitHub Copilot tasks, scheduling recurring work, and reviewing multi-step jobs.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Copilot Cockpit — Marcel Hofer">
-  <meta property="og:description" content="Visible planning, approval gates, scheduled work, and bounded AI execution inside VS Code.">
+  <meta property="og:title" content="Copilot Cockpit · VS Code Workflow Extension">
+  <meta property="og:description" content="Plan GitHub Copilot work, approve what is ready to run, and inspect results inside VS Code.">
   <meta property="og:image" content="https://goodguy1963.github.io/Portfolio/assets/images/copilot-cockpit-poster.webp">
   <meta property="og:url" content="https://goodguy1963.github.io/Portfolio/cases/copilot-cockpit/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://goodguy1963.github.io/Portfolio/cases/copilot-cockpit/">
   <link rel="icon" type="image/png" href="../../assets/images/3doffice-mark-v2.png">
-  <link rel="stylesheet" href="../../assets/styles.css?v=25">
-  <script src="../../assets/main.js?v=6" defer></script>
-  <title>Copilot Cockpit — Marcel Hofer</title>
+  <link rel="stylesheet" href="../../assets/styles.css?v=44">
+  <script src="../../assets/main.js?v=9" defer></script>
+  <title>Copilot Cockpit: VS Code Workflow Extension | Marcel Hofer</title>
 </head>
 <body data-page="case-copilot">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,9 +31,9 @@
       <div class="case-hero-copy" data-reveal>
         <p class="case-breadcrumb"><a href="../../#work">Selected work</a> / Case 02</p>
         <h1>Copilot Cockpit</h1>
-        <p class="case-subtitle">AI workflow control for VS Code</p>
-        <p class="case-summary">A structured orchestration layer on top of GitHub Copilot and native VS Code chat—turning prompt-driven work into visible planning, deliberate approval, bounded execution, and inspectable progress.</p>
-        <div class="case-actions"><a class="button button-primary" href="https://github.com/goodguy1963/Copilot-Cockpit">View on GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://youtu.be/yiJCmwmxEFc">Watch overview <span aria-hidden="true">↗</span></a><a class="text-link" href="#story">Read the case <span aria-hidden="true">↓</span></a></div>
+        <p class="case-subtitle">A workflow extension for GitHub Copilot in VS Code</p>
+        <p class="case-summary">Capture work in Todo Cockpit, approve it when it is ready, and use Tasks, Jobs, or Research to run and inspect it. The extension adds structure around native VS Code chat; it does not replace it.</p>
+        <div class="case-actions"><a class="button button-primary" href="https://marketplace.visualstudio.com/items?itemName=goodguy1963.copilot-cockpit">View VS Code Marketplace listing <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/goodguy1963/Copilot-Cockpit">View source on GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="#system">See the workflow <span aria-hidden="true">↓</span></a></div>
       </div>
       <figure class="case-media" data-reveal><video data-autoplay muted loop playsinline preload="metadata" poster="../../assets/images/copilot-cockpit-poster.webp"><source src="../../assets/media/copilot-cockpit-demo.webm" type="video/webm"></video></figure>
     </section>
@@ -47,18 +47,19 @@
 
     <section id="story" class="case-story section shell">
       <div class="story-grid">
-        <nav class="story-nav" aria-label="Case study sections"><a href="#problem">Problem <span>01</span></a><a href="#system">System <span>02</span></a><a href="#role">Role <span>03</span></a><a href="#evidence">Evidence <span>04</span></a></nav>
+        <nav class="story-nav" aria-label="Case study sections"><a href="#problem">Why approval matters <span>01</span></a><a href="#system">Tasks, Jobs &amp; Research <span>02</span></a><a href="#role">What I built <span>03</span></a><a href="#evidence">Demo &amp; feature tour <span>04</span></a></nav>
         <div class="story-content">
           <section id="problem" data-reveal>
             <p class="eyebrow"><span>01</span> Problem</p>
-            <h2>Powerful AI agents still need memory, boundaries, and review points.</h2>
+            <h2>Why agent workflows need approval and review</h2>
             <p>Prompt-by-prompt development makes it difficult to keep priorities, research, execution, and approvals connected. Autonomous loops can also hide too much: what is running, why it was chosen, what it changed, and where a person should intervene.</p>
           </section>
 
           <section id="system" data-reveal>
             <p class="eyebrow"><span>02</span> System</p>
-            <h2>A control plane inside the editor where the work already happens.</h2>
-            <p>Copilot Cockpit adds durable planning and execution surfaces to VS Code. The To-Do Cockpit captures and refines work before it is promoted to Ready. Tasks represent focused execution units, Jobs coordinate multi-step workflows, and Research runs benchmark-driven improvement loops. Scheduling, MCP tools, bundled skills, and optional agent support extend the same controlled operating model.</p>
+            <h2>Plan, approve, run, and review GitHub Copilot work</h2>
+            <p>Copilot Cockpit adds durable planning and execution surfaces to VS Code. Todo Cockpit captures and refines work before you promote it to Ready. Tasks represent focused execution units, Jobs coordinate multi-step workflows, and Research runs benchmark-driven improvement loops. Scheduling, MCP tools, bundled skills, and optional agent support extend the same workflow.</p>
+            <p><strong>Example:</strong> Capture a documentation gap in Todo Cockpit, use Research to review coverage, and promote the fixes you approve into Tasks or Jobs. Add a review checkpoint before moving further.</p>
             <div class="architecture" aria-label="Copilot Cockpit operating flow">
               <div><span>01</span><strong>Capture</strong></div><div><span>02</span><strong>Refine</strong></div><div><span>03</span><strong>Approve</strong></div><div><span>04</span><strong>Execute</strong></div><div><span>05</span><strong>Inspect</strong></div>
             </div>
@@ -66,28 +67,28 @@
               <li><span>01</span><div><strong>Approval first</strong>Planning artifacts stay separate from executable tasks until the user deliberately promotes them.</div></li>
               <li><span>02</span><div><strong>Different tools for different work</strong>Tasks, Jobs, and Research remain distinct because one prompt, an ordered workflow, and a benchmark loop have different control needs.</div></li>
               <li><span>03</span><div><strong>Extensible, without hiding control</strong>MCP setup, repo-local skills, scheduling, and optional agents add capability while keeping work visible inside the editor.</div></li>
-              <li><span>04</span><div><strong>Stable and Edge channels</strong>A recommended stable VSIX supports normal use while an Edge release exposes the newest changes from the main branch.</div></li>
+              <li><span>04</span><div><strong>Stable and Edge channels</strong>Use the <a href="https://github.com/goodguy1963/Copilot-Cockpit/releases/latest">latest stable VSIX</a> for normal use or try the <a href="https://github.com/goodguy1963/Copilot-Cockpit/releases/tag/edge">Edge prerelease</a> to preview changes.</div></li>
             </ul>
           </section>
 
           <section id="role" data-reveal>
             <p class="eyebrow"><span>03</span> Role</p>
-            <h2>Product definition shaped through intensive real-world use.</h2>
+            <h2>Designing and testing the extension in active projects</h2>
             <p>I developed the product model, interaction system, extension architecture, workspace persistence, onboarding, and agent-control concepts while using the tool against active software work. The result reflects a repeated pattern in my projects: make a complex technical process easier to inspect and operate without hiding its important decisions.</p>
           </section>
 
           <section id="evidence" data-reveal>
             <p class="eyebrow"><span>04</span> Evidence</p>
-            <h2>A working extension with a deliberately layered workflow.</h2>
-            <p>The public repository includes the To-Do Cockpit, Tasks, Jobs, Research, workspace settings, onboarding, scheduling, MCP configuration, bundled skills, and optional agent workflows. A concise video shows the extension in motion; the complete feature tour documents how the individual surfaces work together.</p>
-            <figure class="evidence-media"><video data-autoplay muted loop playsinline preload="metadata" poster="../../assets/images/copilot-cockpit-poster.webp"><source src="../../assets/media/copilot-cockpit-demo.webm" type="video/webm"></video><figcaption>Actual Copilot Cockpit extension demo. Playback pauses outside the viewport and for reduced-motion preferences.</figcaption></figure>
-            <div class="case-actions"><a class="button button-primary" href="https://youtu.be/yiJCmwmxEFc">Watch the overview <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/goodguy1963/Copilot-Cockpit/blob/main/docs/feature-tour.md">Open feature tour <span aria-hidden="true">↗</span></a></div>
+            <h2>Copilot Cockpit demo and feature tour</h2>
+            <p>The demo shows Copilot Cockpit in VS Code. For a tab-by-tab walkthrough of Todo Cockpit, Tasks, Jobs, and Research, open the feature tour. It also covers workspace settings, onboarding, scheduling, and MCP configuration.</p>
+            <figure class="evidence-media"><video controls muted playsinline preload="metadata" poster="../../assets/images/copilot-cockpit-poster.webp" aria-label="Copilot Cockpit extension demo in VS Code"><source src="../../assets/media/copilot-cockpit-demo.webm" type="video/webm"></video><figcaption>Copilot Cockpit running in VS Code. Play or pause the demo with the video controls.</figcaption></figure>
+            <div class="case-actions"><a class="button button-primary" href="https://youtu.be/yiJCmwmxEFc">Watch the video overview <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/goodguy1963/Copilot-Cockpit/blob/main/docs/feature-tour.md">Read the Copilot Cockpit feature tour <span aria-hidden="true">↗</span></a></div>
           </section>
         </div>
       </div>
     </section>
 
-    <a class="next-case shell" href="../thinkingllm/"><span><small>Next case study</small><strong>ThinkingLLM</strong></span><b aria-hidden="true">→</b></a>
+    <a class="next-case shell" href="../thinkingllm/"><span><small>Next case study</small><strong>ThinkingLLM · Local LLM nodes for ComfyUI</strong></span><b aria-hidden="true">→</b></a>
   </main>
   <footer class="site-footer shell"><p>© <span data-year>2026</span> Marcel Hofer</p><p class="footer-status"><span class="status-light"></span>Case file 02</p><a href="../../#work">All work ↑</a></footer>
 </body>

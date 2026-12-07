@@ -4,19 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0c">
-  <meta name="description" content="Marcel Hofer is a Technical Creative Generalist building AI workflows, software products, developer tools, and physical prototypes.">
+  <meta name="description" content="Explore Marcel Hofer&#39;s work in Tyrol: AI product photography, ComfyUI workflows on RunPod, GitHub Copilot tooling for VS Code, and a 3D-printing archive.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Marcel Hofer — Technical Creative Generalist">
-  <meta property="og:description" content="AI workflows, software, product design, and physical prototyping — built into useful systems.">
+  <meta property="og:title" content="Marcel Hofer | AI Workflows, Software &amp; Product Design">
+  <meta property="og:description" content="Six case studies in product photography, developer tools, AI production, and hands-on prototyping.">
   <meta property="og:image" content="https://goodguy1963.github.io/Portfolio/assets/images/social-preview.png">
   <meta property="og:url" content="https://goodguy1963.github.io/Portfolio/">
+  <meta property="og:image:alt" content="Marcel Hofer&#39;s portfolio preview with the Goodguy1963 identity">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://goodguy1963.github.io/Portfolio/">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://goodguy1963.github.io/Portfolio/#marcel-hofer",
       "name": "Marcel Hofer",
+      "alternateName": "goodguy1963",
+      "jobTitle": "Technical Creative Generalist",
+      "knowsAbout": ["AI workflows", "Software development", "Product design", "Digital fabrication"],
       "url": "https://goodguy1963.github.io/Portfolio/",
       "sameAs": [
         "https://github.com/goodguy1963",
@@ -25,9 +30,9 @@
     }
   </script>
   <link rel="icon" type="image/png" href="assets/images/3doffice-mark-v2.png">
-  <link rel="stylesheet" href="assets/styles.css?v=43">
-  <script src="assets/main.js?v=8" defer></script>
-  <title>Marcel Hofer — Technical Creative Generalist</title>
+  <link rel="stylesheet" href="assets/styles.css?v=44">
+  <script src="assets/main.js?v=9" defer></script>
+  <title>Marcel Hofer | AI Workflows, Software &amp; Product Design</title>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,9 +71,9 @@
     <section id="home" class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy" data-reveal>
         <p class="eyebrow"><span>01</span> Home module</p>
-        <h1 id="hero-title"><span>Marcel Hofer / Portfolio</span><strong><span class="hero-handle-shadow" aria-hidden="true">GOODGUY1963</span>goodguy1963</strong></h1>
+        <h1 id="hero-title" aria-label="Marcel Hofer — AI Workflows, Software and Product Design"><span>Marcel Hofer / Portfolio</span><strong aria-hidden="true"><span class="hero-handle-shadow">GOODGUY1963</span>goodguy1963</strong><span class="visually-hidden">AI Workflows, Software and Product Design</span></h1>
         <p class="role">Technical Creative Generalist</p>
-        <p class="hero-lede">I build AI workflows, software tools, and physical prototypes that people can actually use.</p>
+        <p class="hero-lede">From Tyrol, Austria, I build software and AI workflows for image production, developer tools for VS Code and ComfyUI, and physical prototypes.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
           <a class="text-link" href="#contact">Start a conversation <span aria-hidden="true">→</span></a>
@@ -90,17 +95,22 @@
 
     <section id="work" class="section shell" aria-labelledby="work-title">
       <header class="section-heading" data-reveal>
-        <div><p class="eyebrow"><span>02</span> Selected work</p><h2 id="work-title">Six systems.<br>One way of working.</h2></div>
-        <p>Each project starts with a complicated workflow and ends with a tool that makes the next step clearer.</p>
+        <div><p class="eyebrow"><span>02</span> Selected work</p><h2 id="work-title">Selected projects.<br>From AI to fabrication.</h2></div>
+        <p>Start with six case studies. Each explains the problem, how I approached it, and what the resulting system or object does.</p>
       </header>
 
-      <nav class="project-jump" aria-label="Jump to a project">
-        <a href="#project-productbackground"><span>01</span>ProductBackground</a>
-        <a href="#project-copilot-cockpit"><span>02</span>Copilot Cockpit</a>
-        <a href="#project-thinkingllm"><span>03</span>ThinkingLLM</a>
-        <a href="#project-comfy-rail"><span>04</span>Comfy Rail</a>
-        <a href="#project-3doffice"><span>05</span>3DOfficeAT</a>
-        <a href="#project-ai-visual-systems"><span>06</span>AI Visual Systems</a>
+      <div class="project-search" hidden>
+        <label for="project-search">Find a project or technology</label>
+        <input id="project-search" type="search" placeholder="Try ComfyUI, VS Code or 3D printing" autocomplete="off" aria-controls="project-jump">
+        <p id="project-search-status" aria-live="polite"></p>
+      </div>
+      <nav class="project-jump" id="project-jump" aria-label="Jump to a project">
+        <a href="#project-productbackground" data-project-search="product photography ecommerce shopify imaging auto studio"><span>01</span>ProductBackground</a>
+        <a href="#project-copilot-cockpit" data-project-search="github copilot vs code vscode extension developer tooling"><span>02</span>Copilot Cockpit</a>
+        <a href="#project-thinkingllm" data-project-search="comfyui local llm language models multimodal open source"><span>03</span>ThinkingLLM</a>
+        <a href="#project-comfy-rail" data-project-search="comfyui runpod serverless inference editing upscaling api"><span>04</span>Comfy Rail</a>
+        <a href="#project-3doffice" data-project-search="physical fabrication 3d printing retired wireframe sculptures"><span>05</span>3DOfficeAT</a>
+        <a href="#project-ai-visual-systems" data-project-search="comfyui character consistency composition lora workflows art direction"><span>06</span>AI Visual Systems</a>
       </nav>
 
       <div class="project-list">
@@ -112,7 +122,7 @@
           <div class="project-copy">
             <p class="project-kicker">AI product photography &amp; automation</p>
             <h3>Product&shy;Background</h3>
-            <p>A solo-built imaging platform: start with a product in Auto Studio or direct each step in Product Studio, then enhance and export. Built with Shopify, REST API, and MCP adapters around the same generation workflow.</p>
+            <p>An AI product photography platform for ecommerce. Start with a product reference in Auto Studio, or direct backgrounds and placement in Product Studio. The same workflow has Shopify, REST API, and MCP integrations.</p>
             <ul class="tag-list" aria-label="ProductBackground technologies"><li>Next.js</li><li>ComfyUI</li><li>Image APIs</li><li>PostgreSQL</li></ul>
             <div class="case-actions"><a class="case-link" href="cases/productbackground/" aria-label="Read the ProductBackground case study">View case study <span aria-hidden="true">↗</span></a><a class="text-link" href="https://productbackground.com">Live site <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -126,7 +136,7 @@
           <div class="project-copy">
             <p class="project-kicker">Developer tooling / VS Code</p>
             <h3>Copilot Cockpit</h3>
-            <p>A persistent control layer for planning, approval gates, recurring work, and bounded AI-agent execution inside VS Code.</p>
+            <p>A VS Code extension for planning and approving GitHub Copilot tasks, scheduling recurring work, and reviewing multi-step jobs.</p>
             <ul class="tag-list" aria-label="Copilot Cockpit technologies"><li>TypeScript</li><li>VS Code API</li><li>Webviews</li><li>Agent workflows</li></ul>
             <div class="case-actions"><a class="case-link" href="cases/copilot-cockpit/" aria-label="Read the Copilot Cockpit case study">View case study <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/goodguy1963/Copilot-Cockpit">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -140,7 +150,7 @@
           <div class="project-copy">
             <p class="project-kicker">Open-source AI tooling</p>
             <h3>ThinkingLLM</h3>
-            <p>ComfyUI nodes for local multimodal language models, now with image and text decision routing across named workflow branches.</p>
+            <p>Open-source ComfyUI nodes for local multimodal language models. Route images or text to named branches and inspect model output inside the workflow.</p>
             <ul class="tag-list" aria-label="ThinkingLLM technologies"><li>Python</li><li>ComfyUI</li><li>Transformers</li><li>llama.cpp</li></ul>
             <div class="case-actions"><a class="case-link" href="cases/thinkingllm/" aria-label="Read the ThinkingLLM case study">View case study <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/goodguy1963/ComfyUI-ThinkingLLM">GitHub <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -154,7 +164,7 @@
           <div class="project-copy">
             <p class="project-kicker">Production AI runtime</p>
             <h3>Comfy Rail</h3>
-            <p>A maintained ComfyUI runtime system for RunPod Serverless, split into versioned generation, editing, and upscaling profiles behind one stable API contract.</p>
+            <p>A ComfyUI runtime for RunPod Serverless. Generation, editing, and upscaling use separate, versioned runtime profiles behind one API contract.</p>
             <ul class="tag-list" aria-label="Comfy Rail technologies"><li>ComfyUI</li><li>RunPod</li><li>Docker</li><li>TypeScript</li></ul>
             <div class="case-actions"><a class="case-link" href="cases/comfy-rail/" aria-label="Read the Comfy Rail case study">View case study <span aria-hidden="true">↗</span></a><a class="text-link" href="https://comfyrail.dev">Live site <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -168,7 +178,7 @@
           <div class="project-copy">
             <p class="project-kicker">3D Printing · Retired</p>
             <h3>3DOfficeAT</h3>
-            <p>A retrospective on wireframe sculptures, custom models, and physical 3D-printed objects made in Tirol. Physical product sales have ended.</p>
+            <p>An archive of wireframe sculptures, custom models, and physical 3D prints made in Tyrol. Physical product sales have ended; the business continues.</p>
             <ul class="tag-list" aria-label="3DOfficeAT capabilities"><li>Parametric design</li><li>Resin printing</li><li>Digital fabrication</li><li>Product systems</li></ul>
             <div class="case-actions"><a class="case-link" href="cases/3doffice/" aria-label="Read the 3DOfficeAT case study">View case study <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -182,7 +192,7 @@
           <div class="project-copy">
             <p class="project-kicker">Applied image generation / production systems</p>
             <h3>AI Visual Systems</h3>
-            <p>Five focused studies spanning visual consistency, LoRA training, production workflows, social content pipelines, and system-scale art direction.</p>
+            <p>Five case studies in generative image production: character consistency, composition LoRA, ComfyUI workflows, social content, and board-game illustration.</p>
             <ul class="tag-list" aria-label="AI Visual Systems technologies and capabilities"><li>ComfyUI</li><li>FLUX.2 [klein]</li><li>Z-Image Turbo</li><li>LTX 2.3</li><li>MiniMax H3</li><li>Image generation</li><li>Workflow engineering</li><li>Visual systems</li><li>Curation</li></ul>
             <div class="case-actions"><a class="case-link" href="cases/ai-visual-systems/" aria-label="Read the AI Visual Systems case study">Explore portfolio <span aria-hidden="true">↗</span></a></div>
           </div>
@@ -192,7 +202,7 @@
 
     <section id="capabilities" class="section capabilities shell" aria-labelledby="capabilities-title">
       <header class="section-heading compact animated-heading" data-reveal>
-        <div><p class="eyebrow"><span>03</span> Capabilities</p><h2 id="capabilities-title">Across the whole system.</h2></div>
+        <div><p class="eyebrow"><span>03</span> Capabilities</p><h2 id="capabilities-title">Technical skills and how I use them</h2></div>
         <div class="heading-character heading-character-kick" aria-label="Roundhouse kick animation">
           <iframe src="assets/interactive/roundhouse-kick.html?v=4" title="Animated pixel-art roundhouse kick" loading="lazy" sandbox="allow-scripts"></iframe>
         </div>
@@ -307,7 +317,7 @@
       </div>
       <div class="profile-copy" data-reveal>
         <p class="eyebrow"><span>04</span> System profile</p>
-        <h2 id="profile-title">Curious enough to cross disciplines. Practical enough to finish.</h2>
+        <h2 id="profile-title">About Marcel Hofer</h2>
         <p class="profile-intro">My work sits where digital tools meet materials, machines, and people. I learn by building, reduce complexity through iteration, and care about the last mile between a technical possibility and a usable product.</p>
         <div class="profile-principles">
           <p><span>01</span><strong>Understand the real workflow</strong> before choosing the technology.</p>
@@ -338,7 +348,7 @@
 
     <section id="archive" class="section archive shell" aria-labelledby="archive-title">
       <header class="section-heading compact" data-reveal>
-        <div><p class="eyebrow"><span>05</span> Curated archive</p><h2 id="archive-title">The wider body of work.</h2></div>
+        <div><p class="eyebrow"><span>05</span> Curated archive</p><h2 id="archive-title">Earlier products and prototypes</h2></div>
         <p>Earlier products, practical teaching, and physical experiments that shaped how I build today.</p>
       </header>
       <div class="archive-list">
@@ -353,7 +363,7 @@
       <div>
         <p class="eyebrow"><span>06</span> Contact</p>
         <h2 id="contact-title">Let’s build something useful.</h2>
-        <p>I’m open to selected collaborations and roles where technical curiosity, product thinking, and hands-on execution belong together.</p>
+        <p>I am open to selected collaborations and roles in AI production, developer tooling, and product development. I am based in Tyrol, Austria, and work remotely.</p>
       </div>
       <div class="contact-panel">
         <div class="contact-links">
