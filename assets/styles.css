@@ -894,3 +894,12 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
   .capability-card:not([open]) summary { min-height: 0; }.capability-summary > span { margin-top: 8px; }
   .capability-card[open] .capability-summary strong { font-size: clamp(18px,5.4vw,26px); }
 }
+
+/* Design iteration 09 */
+.retired-flag { display:inline-flex; align-items:center; border:1px solid #825c29; border-radius:5px; padding: 5px 8px; color:var(--amber); background:#221b11; font-size:clamp(12px,1.2vw,16px); }
+.retired-actions { gap:10px 12px; }
+.retired-actions a { min-height:46px; white-space:normal; line-height:1.35; }
+@media (max-width: 860px) {
+  body[data-page="case-3doffice"] .story-nav { display:flex; flex-wrap:wrap; gap:7px 13px; position:static; margin-bottom:18px; }
+  body[data-page="case-3doffice"] .story-nav a { min-height:44px; display:inline-flex; align-items:center; gap:5px; }
+}
