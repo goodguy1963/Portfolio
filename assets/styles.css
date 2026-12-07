@@ -815,3 +815,10 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
   .hero-showcase video { visibility: hidden; }
   .hero-showcase .hero-hold-frame { opacity: 1; }
 }
+
+/* Design iteration 02 */
+.hero-showcase-label { top: auto; right: 12px; bottom: 12px; max-width: calc(100% - 24px); min-height: 48px; opacity: 1; background: #091216; border-color: #48717f; }
+.hero-showcase-label small { color: #b6c1be; font-size: 10px; }
+.hero-showcase-label strong { font-size: 12px; }
+.hero-showcase:is(:hover,:focus-visible) .hero-showcase-label { border-color: var(--amber); }
+.hero-showcase:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
