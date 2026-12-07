@@ -822,3 +822,24 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
 .hero-showcase-label strong { font-size: 12px; }
 .hero-showcase:is(:hover,:focus-visible) .hero-showcase-label { border-color: var(--amber); }
 .hero-showcase:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+/* Design iteration 03 */
+.hero { padding-block: clamp(58px, 7vw, 106px); grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: clamp(26px,5vw,86px); }
+.hero h1 { font-size: clamp(70px,8.35vw,138px); }
+.hero h1 > span { font-size: clamp(10px,1.15vw,15px); letter-spacing: .16em; }
+.hero h1 strong { font-size: clamp(40px,6.65vw,106px); }
+.role { margin-top: 24px; font-size: clamp(16px,1.8vw,25px); }
+.hero-lede { margin-top: 17px; line-height: 1.5; }
+.hero-actions { margin-top: 24px; gap: 12px 24px; }
+.hero-meta { margin-top: 25px; gap: 14px 28px; flex-wrap: wrap; }
+.hero-meta dt { font-size: 10px; }.hero-meta dd { font-size: 11px; }
+@media (max-width: 930px) {
+  .hero { grid-template-columns: minmax(0,1fr); gap: 28px; min-height: auto; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 48px 18px 34px; }
+  .hero h1 strong { font-size: clamp(37px,12vw,65px); }
+  .hero-meta { flex-direction: row; }
+  .hero-showcase { margin-inline: auto; }
+  .hero-showcase-label { right: 8px; bottom: 8px; }
+}
