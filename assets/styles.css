@@ -903,3 +903,25 @@ a.reference-media:hover img { transform: scale(1.018); filter: brightness(1.06);
   body[data-page="case-3doffice"] .story-nav { display:flex; flex-wrap:wrap; gap:7px 13px; position:static; margin-bottom:18px; }
   body[data-page="case-3doffice"] .story-nav a { min-height:44px; display:inline-flex; align-items:center; gap:5px; }
 }
+
+/* Design iteration 10 */
+.project:target { box-shadow:inset 3px 0 var(--cyan); padding-inline:10px; }
+.project-jump a[aria-current="location"] { color: var(--cyan); }
+.contact-links a { min-height:54px; }
+.contact-links a:focus-visible { outline-offset:-3px; }
+@media (min-width: 861px) and (max-width: 1050px) {
+  .project,.project:nth-child(even) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .hero h1 > span { line-height:1.25; }
+  .hero-actions .text-link { min-height:44px; display:flex; align-items:center; gap:8px; }
+  .project:target { padding-inline:7px; }
+  .project-jump { gap:5px; }
+  .contact-links a { overflow-wrap:anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].reveal-pending { opacity:1; transform:none; }
+}
+
+/* Keep the first view legible immediately; reveal lower sections on scroll. */
+.hero [data-reveal], .case-hero [data-reveal] { opacity:1; transform:none; }

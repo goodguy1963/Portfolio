@@ -63,7 +63,10 @@ if (sectionRailLinks.length && "IntersectionObserver" in window) {
       if (entry.isIntersecting) setActiveSection(entry.target.id);
     });
   }, { rootMargin: "-42% 0px -52%", threshold: 0 });
-  sectionRailLinks.forEach((link) => sectionObserver.observe(document.querySelector(link.hash)));
+  sectionRailLinks.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) sectionObserver.observe(section);
+  });
 }
 
 const heroVideo = document.querySelector("[data-hero-video]");
