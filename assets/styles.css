@@ -960,3 +960,9 @@ body { font-size:17px; line-height:1.6; }
   .story-content > section > p { margin-top:17px; }
   .hero-lede,.case-summary { font-size:17px; }
 }
+
+/* Contextual project, source and employer links */
+.timeline a,.portfolio-reference-links a,#project-dad a { color:#b6edff; text-decoration:underline; text-decoration-color:#5890a2; text-underline-offset:.2em; }
+.timeline a:hover,.portfolio-reference-links a:hover,#project-dad a:hover { color:var(--text); text-decoration-color:var(--cyan); }
+.project .case-actions > a:not([class]) { display:inline-flex; align-items:center; min-height:44px; color:#b6edff; font-size:14px; text-underline-offset:.2em; }
+#project-dad { scroll-margin-top:106px; }
